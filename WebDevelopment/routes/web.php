@@ -7,7 +7,7 @@ use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 // Public home page
-Route::get('/', fn () => redirect()->route('students.index'));
+Route::view('/', 'welcome');
 
 // Guest routes
 Route::middleware('guest')->group(function () {
@@ -30,4 +30,3 @@ Route::middleware('auth')->group(function () {
     Route::resource('courses', CourseController::class);
 
 });
-
