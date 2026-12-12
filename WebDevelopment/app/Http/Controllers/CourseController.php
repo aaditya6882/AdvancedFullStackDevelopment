@@ -91,4 +91,20 @@ public function destroy(Course $course)
         ->route('courses.index')
         ->with('success', 'Course deleted successfully.');
 }
+
+public function search(Request $request)
+{
+    $search = $request->query('search', '');
+
+    $query = $request->user()->role === 'admin'
+        ? Course::query()
+        : $request->user()->courses();
+
+    $courses = $query
+        ->latest()
+        ->where('name', 'like', '%' . $search . '%')
+        ->get();
+
+    return response()->json($courses);
+}
 }
