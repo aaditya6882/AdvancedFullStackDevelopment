@@ -8,63 +8,20 @@
 
     <title>@yield('title', 'Training Institute')</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50">
 
 
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-    <div class="container">
+<x-navbar />
 
-        <a class="navbar-brand" href="/">
-            Training Institute
-        </a>
-
-        <div class="navbar-nav ms-auto">
-
-            @guest
-                <a class="nav-link" href="{{ url('/register') }}">
-                    Register
-                </a>
-
-                <a class="nav-link" href="{{ route('login') }}">
-                    Login
-                </a>
-            @endguest
-
-            @auth
-                <a class="nav-link" href="{{ route('courses.index') }}">
-                    Courses
-                </a>
-
-                <a class="nav-link" href="{{ route('students.index') }}">
-                    Students
-                </a>
-
-                <form action="{{ url('/logout') }}" method="POST" class="d-flex">
-                    @csrf
-                    <button type="submit" class="btn btn-link nav-link">
-                        Logout
-                    </button>
-                </form>
-            @endauth
-
-        </div>
-    </div>
-</nav>
-
-    <main class="container">
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+    <main class="flex-1 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <x-alert />
 
         @yield('content')
     </main>
+
+    <x-footer />
 
 </body>
 </html>
