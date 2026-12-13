@@ -4,43 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Training Institute')</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50">
 
-    <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('students.index') }}">
-                Training Institute
-            </a>
 
-            <div class="navbar-nav">
-                <a class="nav-link" href="{{ route('students.index') }}">
-                    Students
-                </a>
+<x-navbar />
 
-                <a class="nav-link" href="{{ route('courses.index') }}">
-                    Courses
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container">
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+    <main class="flex-1 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <x-alert />
 
         @yield('content')
     </main>
+
+    <x-footer />
 
 </body>
 </html>

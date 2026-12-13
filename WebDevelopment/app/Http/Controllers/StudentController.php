@@ -28,9 +28,35 @@ class StudentController extends Controller
 
     public function index()
     {
-        $students = Student::latest()->paginate(10);
+        return view('students.index');
+    }
 
-        return view('students.index', compact('students'));
+    public function data(Request $request)
+    {
+        $search = $request->query('search', '');
+        $page = max((int) $request->query('page', 1), 1);
+        $pageSize = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = $query->count();
+        $students = $query
+            ->latest()
+            ->skip(($page - 1) * $pageSize)
+            ->take($pageSize)
+            ->get();
+
+        $lastPage = max((int) ceil($total / $pageSize), 1);
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     public function create()

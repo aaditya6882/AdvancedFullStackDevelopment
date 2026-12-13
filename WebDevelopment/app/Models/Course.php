@@ -2,21 +2,28 @@
 
 namespace App\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    protected $fillable = [
-        'name',
-        'description',
-        'duration',
-        'fee',
-        'difficulty',
-        'is_active',
-    ];
+protected $fillable = [
+    'name',
+    'description',
+    'duration',
+    'fee',
+    'difficulty',
+    'is_active',
+    'user_id',
+];
 
     protected $casts = [
         'fee' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

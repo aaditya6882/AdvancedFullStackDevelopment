@@ -1,79 +1,27 @@
 
 @csrf
 
-<div class="mb-3">
-    <label for="name" class="form-label">Full name</label>
-    <input
-        type="text"
-        id="name"
-        name="name"
-        class="form-control @error('name') is-invalid @enderror"
-        value="{{ old('name', $student->name ?? '') }}"
-    >
-    @error('name')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
+<x-form-input name="name" label="Full name" :value="$student->name ?? ''" />
+
+<x-form-input name="email" label="Email" type="email" :value="$student->email ?? ''" />
+
+<x-form-input name="phone" label="Phone" :value="$student->phone ?? ''" />
+
+<x-form-textarea name="address" label="Address" :value="$student->address ?? ''" rows="2" />
+
+<x-form-input
+    name="date_of_birth"
+    label="Date of birth"
+    type="date"
+    :value="isset($student) && $student->date_of_birth ? $student->date_of_birth->format('Y-m-d') : ''"
+/>
+
+<div class="flex flex-col gap-2 sm:flex-row">
+    <button type="submit" class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto">
+        Save
+    </button>
+
+    <a href="{{ route('students.index') }}" class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-gray-200 px-4 py-2 font-medium text-gray-800 transition-colors hover:bg-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500 sm:w-auto">
+        Cancel
+    </a>
 </div>
-
-<div class="mb-3">
-    <label for="email" class="form-label">Email</label>
-    <input
-        type="email"
-        id="email"
-        name="email"
-        class="form-control @error('email') is-invalid @enderror"
-        value="{{ old('email', $student->email ?? '') }}"
-    >
-    @error('email')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="mb-3">
-    <label for="phone" class="form-label">Phone</label>
-    <input
-        type="text"
-        id="phone"
-        name="phone"
-        class="form-control @error('phone') is-invalid @enderror"
-        value="{{ old('phone', $student->phone ?? '') }}"
-    >
-    @error('phone')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="mb-3">
-    <label for="address" class="form-label">Address</label>
-    <textarea
-        id="address"
-        name="address"
-        rows="2"
-        class="form-control @error('address') is-invalid @enderror"
-    >{{ old('address', $student->address ?? '') }}</textarea>
-    @error('address')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<div class="mb-3">
-    <label for="date_of_birth" class="form-label">
-        Date of birth
-    </label>
-    <input
-        type="date"
-        id="date_of_birth"
-        name="date_of_birth"
-        class="form-control @error('date_of_birth') is-invalid @enderror"
-        value="{{ old('date_of_birth', isset($student) && $student->date_of_birth ? $student->date_of_birth->format('Y-m-d') : '') }}"
-    >
-    @error('date_of_birth')
-        <div class="invalid-feedback">{{ $message }}</div>
-    @enderror
-</div>
-
-<button type="submit" class="btn btn-primary">Save</button>
-
-<a href="{{ route('students.index') }}" class="btn btn-secondary">
-    Cancel
-</a>
